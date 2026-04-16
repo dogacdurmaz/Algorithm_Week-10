@@ -8,6 +8,11 @@ class linked_list:
         self.front = None
         self.rear = None
 
+    def add_front(self,data):
+        new=Node(data)
+        new.next=self.front
+        self.front=new
+
     def add_rear(self, new):
         new_node = Node(new)
         if self.rear == None:
@@ -19,16 +24,17 @@ class linked_list:
 
     def print_list(self):
         temp = self.front
-        while temp != None:
-            word = temp.content
-            for i in range(len(word)):
-                print(word[i], end=" ")
-            print()
+        while temp is not None:
+            print(temp.content)
             temp = temp.next
 
 my_str = "Coding every day makes you better"
 words = my_str.split(' ')
 ll = linked_list()
+
 for word in words:
-    ll.add_rear(word)
+    print(len(word))
+    nn=Node(len(word))
+    print(type(nn))
+    ll.add_rear(nn)
 ll.print_list()
